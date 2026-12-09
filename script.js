@@ -31,11 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         contactForm.reset();
 
-      } catch (error) {
-        console.error("Email sending failed:", error);
+     } catch (error) {
+  console.error("EmailJS ERROR:", error);
 
-        formStatus.textContent =
-          "Unable to send your message. Please try again later.";
+  formStatus.textContent =
+    "Email error: " + (error.text || error.message || "Unknown error");
 
       } finally {
         sendButton.disabled = false;
