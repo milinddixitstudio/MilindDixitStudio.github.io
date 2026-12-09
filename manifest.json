@@ -1,0 +1,12 @@
+
+{
+  "name": "Milind Dixit Studio",
+  "short_name": "Milind Studio",
+  "description": "The official creative space of Milind Dixit Studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "any"
+}
