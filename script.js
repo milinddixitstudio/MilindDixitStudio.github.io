@@ -1,10 +1,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
   // =========================================================
-  // MUSIC LINKS — ADD YOUR DIRECT PLATFORM URLS HERE
+  // RELEASE LINKS — THIS IS THE ONLY PLACE TO ADD YOUR TRACK URLS
+  // Replace the empty quotes with each release's direct platform URL.
+  // Keep the quotes. Do not change the track names or property names.
   // =========================================================
-
   const trackLinks = {
     "lost-within": {
       title: "Lost Within",
@@ -33,11 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-
-  // =========================================================
-  // CONTACT FORM — EMAILJS
-  // =========================================================
-
+  // CONTACT FORM — existing EmailJS configuration preserved.
   const contactForm = document.getElementById("contact-form");
   const sendButton = document.getElementById("send-button");
   const formStatus = document.getElementById("form-status");
@@ -47,8 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
 
       if (typeof emailjs === "undefined") {
-        formStatus.textContent =
-          "EmailJS could not load. Please refresh and try again.";
+        formStatus.textContent = "EmailJS could not load. Please refresh and try again.";
+        console.error("EmailJS library is unavailable.");
         return;
       }
 
@@ -57,27 +53,24 @@ document.addEventListener("DOMContentLoaded", () => {
       formStatus.textContent = "Sending your message...";
 
       try {
-        await emailjs.sendForm(
+        const response = await emailjs.sendForm(
           "service_a4b3zu3",
           "template_ioithmv",
           contactForm
         );
 
-        formStatus.textContent =
-          "Your message has been sent successfully!";
-
+        console.log("EmailJS SUCCESS:", response);
+        formStatus.textContent = "Your message has been sent successfully!";
         contactForm.reset();
-
       } catch (error) {
-        console.error("EMAILJS ERROR:", error);
+        console.error("EMAILJS ERROR DETAILS:", error);
 
-        const message =
+        const errorMessage =
           error?.text ||
           error?.message ||
-          "Something went wrong. Please try again.";
+          (typeof error === "string" ? error : "Unknown error");
 
-        formStatus.textContent = "EmailJS Error: " + message;
-
+        formStatus.textContent = "EmailJS Error: " + errorMessage;
       } finally {
         sendButton.disabled = false;
         sendButton.textContent = "SEND MESSAGE";
@@ -85,22 +78,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  // =========================================================
-  // NAVIGATION
-  // =========================================================
-
-  document.querySelectorAll('.site-nav a, .hero-link, .header-brand').forEach((link) => {
+  // SMOOTH IN-PAGE NAVIGATION.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const targetId = link.getAttribute("href");
 
-      if (!targetId || !targetId.startsWith("#")) return;
+      if (!targetId || targetId === "#") return;
 
       const target = document.querySelector(targetId);
 
       if (target) {
         event.preventDefault();
-
         target.scrollIntoView({
           behavior: "smooth",
           block: "start"
@@ -109,11 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-
-  // =========================================================
-  // LISTENING MODAL
-  // =========================================================
-
+  // MUSIC LISTENING MODAL.
   const modal = document.getElementById("listening-modal");
   const modalTitle = document.getElementById("listening-title");
   const modalImage = document.getElementById("listening-image");
@@ -135,19 +119,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".music-card[data-track]").forEach((card) => {
     card.addEventListener("click", () => {
-
       const track = trackLinks[card.dataset.track];
 
       if (!track || !modal) return;
 
       lastFocusedElement = card;
-
       modalTitle.textContent = track.title;
       modalImage.src = track.image;
       modalImage.alt = track.title + " artwork";
 
       modal.querySelectorAll("[data-platform]").forEach((link) => {
-
         const url = track.links[link.dataset.platform];
 
         if (url && url.trim()) {
@@ -155,7 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
           link.classList.remove("is-unavailable");
           link.removeAttribute("aria-disabled");
           link.removeAttribute("tabindex");
-
         } else {
           link.removeAttribute("href");
           link.classList.add("is-unavailable");
@@ -186,433 +166,167 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // CINEMATIC SCROLL ENTRANCES — staggered physical movement.
+  const motionTargets = document.querySelectorAll(
+    ".section-heading, .music-card, .about-content, .social-links, .contact-form"
+  );
 
-  // =========================================================
-  // CINEMATIC SCROLL ENGINE
-  // =========================================================
+  motionTargets.forEach((element, index) => {
+    element.classList.add("scroll-motion");
+
+    if (element.classList.contains("music-card")) {
+      const cardIndex = [...document.querySelectorAll(".music-card")].indexOf(element);
+
+      element.style.setProperty(
+        "--motion-delay",
+        `${(cardIndex % 3) * 110}ms`
+      );
+
+      element.style.setProperty(
+        "--float-delay",
+        `${cardIndex * -850}ms`
+      );
+    } else {
+      element.style.setProperty(
+        "--motion-delay",
+        `${Math.min(index * 45, 180)}ms`
+      );
+    }
+  });
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const hasGSAP =
-    typeof gsap !== "undefined" &&
-    typeof ScrollTrigger !== "undefined";
-
-  if (!hasGSAP || reduceMotion) {
-    document.body.classList.add("story-no-motion");
-
-    document.querySelectorAll(".story-chapter, .story-reveal").forEach((element) => {
-      element.style.opacity = "1";
-      element.style.clipPath = "none";
-      element.style.transform = "none";
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    motionTargets.forEach((element) => {
+      element.classList.add("is-in-view");
     });
-
-    // Mobile gallery remains usable without GSAP.
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  gsap.config({
-    nullTargetWarn: false
-  });
-
-  ScrollTrigger.config({
-    ignoreMobileResize: true
-  });
-
-
-  // =========================================================
-  // CHAPTER 01 — HERO OPENING
-  // =========================================================
-
-  const hero = document.querySelector(".hero");
-  const heroImage = document.querySelector(".hero-image img");
-  const heroContent = document.querySelector(".hero-content");
-
-  if (hero && heroImage && heroContent) {
-
-    gsap.set(heroImage, {
-      scale: 1.2,
-      transformOrigin: "center center"
-    });
-
-    gsap.set(heroContent.children, {
-      y: 45,
-      opacity: 0
-    });
-
-    const heroTimeline = gsap.timeline({
-      defaults: {
-        ease: "power3.out"
+  } else {
+    const motionObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -55px 0px"
       }
-    });
+    );
 
-    heroTimeline
-      .to(heroImage, {
-        scale: 1,
-        duration: 2.2
-      }, 0)
-      .to(heroContent.children, {
-        y: 0,
-        opacity: 1,
-        duration: 1.1,
-        stagger: 0.17
-      }, 0.35);
-
-    gsap.to(heroImage, {
-      yPercent: 13,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1.4
-      }
+    motionTargets.forEach((element) => {
+      motionObserver.observe(element);
     });
   }
 
-
-  // =========================================================
-  // CHAPTER TRANSITIONS — MORPHING REVEALS
-  // =========================================================
-
-  const chapterScenes = [
-    ".about-scene",
-    ".connect-scene",
-    ".contact-scene"
-  ];
-
-  chapterScenes.forEach((selector) => {
-
-    const scene = document.querySelector(selector);
-
-    if (!scene) return;
-
-    gsap.fromTo(scene, {
-      clipPath: "inset(10% 7% 10% 7% round 22px)",
-      scale: 0.94,
-      opacity: 0.55
-    }, {
-      clipPath: "inset(0% 0% 0% 0% round 0px)",
-      scale: 1,
-      opacity: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: scene.closest(".story-chapter"),
-        start: "top 85%",
-        end: "top 15%",
-        scrub: 1
-      }
-    });
-  });
-
-
-  // =========================================================
-  // CHAPTER TEXT REVEALS
-  // =========================================================
-
-  document.querySelectorAll(".story-reveal").forEach((element) => {
-
-    gsap.fromTo(element, {
-      y: 85,
-      opacity: 0,
-      clipPath: "inset(0 0 25% 0)"
-    }, {
-      y: 0,
-      opacity: 1,
-      clipPath: "inset(0 0 0% 0)",
-      ease: "power2.out",
-      duration: 1.2,
-      scrollTrigger: {
-        trigger: element,
-        start: "top 82%",
-        end: "top 35%",
-        scrub: 1
-      }
-    });
-  });
-
-
-  // =========================================================
-  // CHAPTER 02 — HORIZONTAL MUSIC GALLERY
-  // DESKTOP: VERTICAL SCROLL CONTROLS HORIZONTAL MOVEMENT
-  // MOBILE: NORMAL TOUCH-SCROLLABLE HORIZONTAL GALLERY
-  // =========================================================
-
-  const musicSection = document.querySelector(".music-section");
-  const galleryTrack = document.querySelector(".music-gallery-track");
-  const galleryWindow = document.querySelector(".music-gallery-window");
-  const galleryCards = gsap.utils.toArray(".music-card");
-
-  const galleryCurrent = document.querySelector(".gallery-current");
-  const galleryProgressFill = document.querySelector(".gallery-progress-fill");
-
-  const desktopGallery = window.matchMedia(
-    "(min-width: 801px)"
+  // POINTER-TRACKED 3D CARD TILT.
+  // Touch devices use CSS lift instead.
+  const finePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
   ).matches;
 
-  if (musicSection && galleryTrack && galleryWindow && desktopGallery) {
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".music-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
 
-    const getGalleryDistance = () => {
-      return Math.max(
-        0,
-        galleryTrack.scrollWidth - window.innerWidth
-      );
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - 0.5) * 13;
+        const rotateX = (0.5 - y) * 11;
+
+        card.style.setProperty(
+          "--card-rx",
+          `${rotateX.toFixed(2)}deg`
+        );
+
+        card.style.setProperty(
+          "--card-ry",
+          `${rotateY.toFixed(2)}deg`
+        );
+      });
+
+      const resetTilt = () => {
+        card.style.setProperty("--card-rx", "0deg");
+        card.style.setProperty("--card-ry", "0deg");
+      };
+
+      card.addEventListener("pointerleave", resetTilt);
+      card.addEventListener("blur", resetTilt);
+    });
+  }
+
+  // LIGHTWEIGHT SCROLL-LINKED PARALLAX.
+  // Updates once per animation frame.
+  if (!reduceMotion) {
+    document.body.classList.add("motion-ready");
+
+    const hero = document.querySelector(".hero");
+
+    const parallaxSections = document.querySelectorAll(
+      ".music-section, .about-section, .connect-section, .contact-section"
+    );
+
+    let ticking = false;
+
+    const updateParallax = () => {
+      const scrollY = window.scrollY || 0;
+
+      if (hero && scrollY < window.innerHeight * 1.2) {
+        hero.style.setProperty(
+          "--hero-parallax",
+          `${Math.min(scrollY * 0.16, 115).toFixed(1)}px`
+        );
+      }
+
+      parallaxSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+
+        if (rect.bottom > -180 && rect.top < window.innerHeight + 180) {
+          const distance =
+            (window.innerHeight * 0.5 - (rect.top + rect.height * 0.5)) * -0.075;
+
+          section.style.setProperty(
+            "--section-parallax",
+            `${Math.max(-48, Math.min(48, distance)).toFixed(1)}px`
+          );
+        }
+      });
+
+      ticking = false;
     };
 
-    const galleryTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: musicSection,
-        start: "top top",
-        end: () => "+=" + (getGalleryDistance() + window.innerWidth * 0.65),
-        pin: true,
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-
-        onUpdate: (self) => {
-          const progress = self.progress;
-
-          const currentIndex = Math.min(
-            galleryCards.length,
-            Math.floor(progress * galleryCards.length) + 1
-          );
-
-          if (galleryCurrent) {
-            galleryCurrent.textContent =
-              String(currentIndex).padStart(2, "0");
-          }
-
-          if (galleryProgressFill) {
-            gsap.set(galleryProgressFill, {
-              scaleX: progress
-            });
-          }
-        }
+    const requestParallaxUpdate = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
       }
+    };
+
+    window.addEventListener("scroll", requestParallaxUpdate, {
+      passive: true
     });
 
-    galleryTimeline.to(galleryTrack, {
-      x: () => -getGalleryDistance(),
-      ease: "none"
-    }, 0);
+    window.addEventListener("resize", requestParallaxUpdate);
 
-    // Individual artwork choreography.
-    galleryCards.forEach((card, index) => {
-
-      const artwork = card.querySelector(".music-artwork");
-      const copy = card.querySelector(".music-card-copy");
-
-      if (artwork) {
-        gsap.fromTo(artwork, {
-          scale: 0.82,
-          rotateY: index % 2 === 0 ? -9 : 9,
-          opacity: 0.55
-        }, {
-          scale: 1,
-          rotateY: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: galleryTimeline,
-            start: "left 95%",
-            end: "center center",
-            scrub: true
-          }
-        });
-      }
-
-      if (copy) {
-        gsap.fromTo(copy, {
-          y: 30,
-          opacity: 0.35
-        }, {
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: galleryTimeline,
-            start: "left 75%",
-            end: "center center",
-            scrub: true
-          }
-        });
-      }
-    });
-
-    // Gallery ending.
-    const galleryEnding = document.querySelector(".gallery-ending");
-
-    if (galleryEnding) {
-      gsap.fromTo(galleryEnding, {
-        opacity: 0.2,
-        x: 70
-      }, {
-        opacity: 1,
-        x: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: galleryEnding,
-          containerAnimation: galleryTimeline,
-          start: "left 90%",
-          end: "center center",
-          scrub: true
-        }
-      });
-    }
-
-  } else if (galleryWindow) {
-
-    // Mobile: keep the gallery naturally touch-scrollable.
-    galleryWindow.style.overflowX = "auto";
-
-    galleryCards.forEach((card) => {
-      gsap.fromTo(card, {
-        opacity: 0.45,
-        scale: 0.94,
-        y: 35
-      }, {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "left 95%",
-          toggleActions: "play none none reverse"
-        }
-      });
-    });
-
-    // Update the gallery counter as mobile users swipe.
-    galleryWindow.addEventListener("scroll", () => {
-
-      const firstCard = galleryCards[0];
-
-      if (!firstCard) return;
-
-      const cardWidth = firstCard.getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
-
-      const index = Math.min(
-        galleryCards.length,
-        Math.max(
-          1,
-          Math.round(galleryWindow.scrollLeft / (cardWidth + gap)) + 1
-        )
-      );
-
-      if (galleryCurrent) {
-        galleryCurrent.textContent =
-          String(index).padStart(2, "0");
-      }
-
-      if (galleryProgressFill) {
-        galleryProgressFill.style.width =
-          `${(index / galleryCards.length) * 100}%`;
-      }
-
-    }, { passive: true });
+    updateParallax();
   }
-
-
-  // =========================================================
-  // CHAPTER 04 — SOCIAL PLATFORM ASSEMBLY
-  // =========================================================
-
-  const socialLinks = gsap.utils.toArray(".social-links a");
-
-  if (socialLinks.length) {
-
-    gsap.fromTo(socialLinks, {
-      y: 55,
-      opacity: 0,
-      scale: 0.88
-    }, {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      duration: 1,
-      stagger: 0.11,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".social-links",
-        start: "top 82%",
-        toggleActions: "play none none reverse"
-      }
-    });
-  }
-
-
-  // =========================================================
-  // CHAPTER 05 — CONTACT FORM REVEAL
-  // =========================================================
-
-  const contactElements = gsap.utils.toArray(
-    ".contact-section .section-heading, .contact-form > *"
-  );
-
-  if (contactElements.length) {
-
-    gsap.fromTo(contactElements, {
-      y: 35,
-      opacity: 0
-    }, {
-      y: 0,
-      opacity: 1,
-      duration: 0.8,
-      stagger: 0.12,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".contact-section",
-        start: "top 65%",
-        toggleActions: "play none none reverse"
-      }
-    });
-  }
-
-
-  // =========================================================
-  // REFRESH SCROLL MEASUREMENTS AFTER IMAGES LOAD
-  // =========================================================
-
-  window.addEventListener("load", () => {
-    ScrollTrigger.refresh();
-  });
-
-  window.addEventListener("resize", () => {
-    ScrollTrigger.refresh();
-  });
-
 });
 
-
-// =========================================================
-// SERVICE WORKER
-// =========================================================
-
+// SERVICE WORKER REGISTRATION.
 if ("serviceWorker" in navigator) {
-
   window.addEventListener("load", () => {
-
     navigator.serviceWorker.register("./service-worker.js")
       .then((registration) => {
-        console.log(
-          "Service Worker registered:",
-          registration.scope
-        );
+        console.log("Service Worker registered:", registration.scope);
       })
       .catch((error) => {
-        console.error(
-          "Service Worker registration failed:",
-          error
-        );
+        console.error("Service Worker registration failed:", error);
       });
-
   });
 }
