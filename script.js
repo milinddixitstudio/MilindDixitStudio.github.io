@@ -9,27 +9,27 @@ document.addEventListener("DOMContentLoaded", () => {
     "lost-within": {
       title: "Lost Within",
       image: "assets/music/track1.jpg",
-      links: { spotify: "", amazon: "", youtubeMusic: "", youtube: "" }
+      links: { spotify: "https://open.spotify.com/track/70ylMf0FnQD2wuihIowNfb?si=47e6eeacb1c14c02", youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_ln6rT8dvNj4z6LuWu3IAXLS580TcciMFA&si=iXSf1awSXEhov6hN&drli=1", youtube: "https://youtu.be/ggm0JNSoaVs?si=AhYspRLfSwF-BWje" }
     },
     "frosted-silence": {
       title: "Frosted Silence",
       image: "assets/music/track2.jpg",
-      links: { spotify: "", amazon: "", youtubeMusic: "", youtube: "" }
+      links: { spotify: "https://open.spotify.com/track/6xpa6HcoVgl0DnQuV7QpA6?si=4e51dbc4afc843fa", youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_lsLg4UtrrSfcpwAO82a5Rw6BC5ifJJ0Hs&si=JbGQJJ-WCUjsXhTI&drli=1", youtube: "https://youtu.be/TOUAB79LEjw?si=6zAKtbJrrmj-mfYo" }
     },
     "spread-out": {
       title: "Spread Out",
       image: "assets/music/track3.jpg",
-      links: { spotify: "", amazon: "", youtubeMusic: "", youtube: "" }
+      links: { spotify: "https://open.spotify.com/track/0ZLEziLEhIICGF50ClOqoz?si=11cdc40f417d4281", amazon: "https://music.amazon.in/tracks/B0GRVDWQM1/?ref=dm_sh_9ikOndbgrpqWlfpVZmCqY82if", youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_nyPFKW-ktPm7bh9cDUldkC9-VefK3Qjks&si=KkIbX8Dqb8K_DIF_&drli=1", youtube: "https://youtu.be/WUqB6L1w2OQ?si=89q-m0WUWgbg_LTt" }
     },
     "soft-void": {
       title: "Soft Void",
       image: "assets/music/track5.jpg",
-      links: { spotify: "", amazon: "", youtubeMusic: "", youtube: "" }
+      links: { spotify: "https://open.spotify.com/track/0ZBIKcqj35Rf3t6l5Z1j6u?si=faf0eebfa60f4ff2", youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_lhr7F9Zdk7jq1WuD9XzG4gUPMJ5NWDGcE&si=ggbcj0Yh1R36fSk4&drli=1", youtube: "https://youtu.be/6WgGs7n7IJs?si=pf37PMiwjmP_XWxw" }
     },
     "vectorized": {
       title: "Vectorized",
       image: "assets/music/track6.jpeg",
-      links: { spotify: "", amazon: "", youtubeMusic: "", youtube: "" }
+      links: { spotify: "https://open.spotify.com/track/17ZDVL4jwrqmd7ZDKoFuwS?si=34c76603e0ea4add", amazon: "https://music.amazon.in/tracks/B0HJ64HT5P/?ref=dm_sh_XmVbaj4U3DiaYtxgf2ct6YhoK", youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_k9yP3T7GbDtgr081VfajxBbz_rGhmvnow&si=kP_XgHapLoXuMrnC&drli=1", youtube: "https://youtu.be/BYDzOSRcre0?si=JdNJVXwk88-RKi0d" }
     }
   };
 
