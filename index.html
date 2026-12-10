@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Milind Dixit Studio</title>
-  <meta name="description" content="The official space of Milind Dixit — original music, releases and creative work.">
+  <meta
+    name="description"
+    content="The official space of Milind Dixit — featuring original music, latest releases, projects and everything surrounding the journey."
+  >
   <meta name="theme-color" content="#080808">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="./studio-icon.png">
-  <link rel="apple-touch-icon" href="./studio-icon.png">
 
   <!-- EmailJS -->
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
@@ -24,17 +28,19 @@
     emailjs.init("ZGZNv447PhVYVCyDE");
   </script>
 
-  <!-- Scroll animation engine -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-
   <script src="script.js" defer></script>
+  <link rel="icon" type="image/png" href="./studio-icon.png">
+  <link rel="apple-touch-icon" href="./studio-icon.png">
 </head>
 
 <body>
 
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="header-brand" href="#home">MILIND DIXIT STUDIO</a>
+    <a class="header-brand" href="#home">
+      MILIND DIXIT STUDIO
+    </a>
+
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#music">Music</a>
       <a href="#about">About</a>
@@ -44,15 +50,19 @@
 
   <main>
 
-    <!-- CHAPTER 01: OPENING -->
-    <section class="hero story-chapter" id="home" data-chapter="01">
-
-      <div class="hero-image story-background">
-        <img src="Milind.jpeg" alt="Milind Dixit holding a microphone">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-image">
+        <img
+          src="Milind.jpeg"
+          alt="Milind Dixit holding a microphone"
+        >
       </div>
 
-      <div class="hero-content story-content">
-        <div class="hero-eyebrow">INDEPENDENT ARTIST · MUSIC PRODUCER</div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          INDEPENDENT ARTIST · MUSIC PRODUCER
+        </div>
 
         <img
           src="milind-dixit-studio-transparent.png"
@@ -62,238 +72,186 @@
 
         <p>Music and creative work.</p>
 
-        <a href="#music" class="hero-link">EXPLORE MUSIC</a>
-      </div>
-
-      <div class="chapter-indicator">
-        <span>01</span>
-        <span class="chapter-line"></span>
-        <span>THE BEGINNING</span>
-      </div>
-
-      <div class="scroll-cue">
-        <span>SCROLL TO ENTER</span>
-        <span class="scroll-cue-line"></span>
+        <a href="#music" class="hero-link">
+          EXPLORE MUSIC
+        </a>
       </div>
     </section>
 
+    <!-- MUSIC -->
+    <section class="section music-section" id="music">
+      <div class="section-heading">
+        <span class="section-label">THE COLLECTION</span>
+        <h2>Music</h2>
+      </div>
 
-    <!-- CHAPTER 02: MUSIC GALLERY -->
-    <section class="music-section story-chapter" id="music" data-chapter="02">
+      <div class="music-grid">
 
-      <div class="music-intro">
-        <div class="chapter-indicator">
-          <span>02</span>
-          <span class="chapter-line"></span>
-          <span>THE COLLECTION</span>
-        </div>
-
-        <div class="music-intro-copy">
-          <span class="section-label">SOUND · EXPRESSION · JOURNEY</span>
-          <h2>Music</h2>
-          <p>Every release carries a different part of the journey.</p>
-        </div>
-
-        <div class="gallery-progress">
-          <span class="gallery-current">01</span>
-          <span class="gallery-progress-track">
-            <span class="gallery-progress-fill"></span>
+        <button class="music-card" type="button" data-track="lost-within" aria-label="Open listening options for Lost Within">
+          <span class="music-artwork">
+            <img src="assets/music/track1.jpg" alt="Lost Within artwork" loading="lazy">
           </span>
-          <span class="gallery-total">05</span>
-        </div>
-      </div>
+          <span class="music-card-copy">
+            <span class="music-card-title">Lost Within</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-      <div class="music-gallery-window">
-        <div class="music-gallery-track">
+        <button class="music-card" type="button" data-track="frosted-silence" aria-label="Open listening options for Frosted Silence">
+          <span class="music-artwork">
+            <img src="assets/music/track2.jpg" alt="Frosted Silence artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Frosted Silence</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-          <button class="music-card" type="button" data-track="lost-within" aria-label="Open listening options for Lost Within">
-            <span class="music-card-number">01 / 05</span>
-            <span class="music-artwork">
-              <img src="assets/music/track1.jpg" alt="Lost Within artwork">
-            </span>
-            <span class="music-card-copy">
-              <span class="music-card-title">Lost Within</span>
-              <span class="music-card-status">RELEASED</span>
-            </span>
-          </button>
+        <button class="music-card" type="button" data-track="spread-out" aria-label="Open listening options for Spread Out">
+          <span class="music-artwork">
+            <img src="assets/music/track3.jpg" alt="Spread Out artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Spread Out</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-          <button class="music-card" type="button" data-track="frosted-silence" aria-label="Open listening options for Frosted Silence">
-            <span class="music-card-number">02 / 05</span>
-            <span class="music-artwork">
-              <img src="assets/music/track2.jpg" alt="Frosted Silence artwork">
-            </span>
-            <span class="music-card-copy">
-              <span class="music-card-title">Frosted Silence</span>
-              <span class="music-card-status">RELEASED</span>
-            </span>
-          </button>
+        <button class="music-card" type="button" data-track="soft-void" aria-label="Open listening options for Soft Void">
+          <span class="music-artwork">
+            <img src="assets/music/track5.jpg" alt="Soft Void artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Soft Void</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-          <button class="music-card" type="button" data-track="spread-out" aria-label="Open listening options for Spread Out">
-            <span class="music-card-number">03 / 05</span>
-            <span class="music-artwork">
-              <img src="assets/music/track3.jpg" alt="Spread Out artwork">
-            </span>
-            <span class="music-card-copy">
-              <span class="music-card-title">Spread Out</span>
-              <span class="music-card-status">RELEASED</span>
-            </span>
-          </button>
+        <button class="music-card" type="button" data-track="vectorized" aria-label="Open listening options for Vectorized">
+          <span class="music-artwork">
+            <img src="assets/music/track6.jpeg" alt="Vectorized artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Vectorized</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-          <button class="music-card" type="button" data-track="soft-void" aria-label="Open listening options for Soft Void">
-            <span class="music-card-number">04 / 05</span>
-            <span class="music-artwork">
-              <img src="assets/music/track5.jpg" alt="Soft Void artwork">
-            </span>
-            <span class="music-card-copy">
-              <span class="music-card-title">Soft Void</span>
-              <span class="music-card-status">RELEASED</span>
-            </span>
-          </button>
-
-          <button class="music-card" type="button" data-track="vectorized" aria-label="Open listening options for Vectorized">
-            <span class="music-card-number">05 / 05</span>
-            <span class="music-artwork">
-              <img src="assets/music/track6.jpeg" alt="Vectorized artwork">
-            </span>
-            <span class="music-card-copy">
-              <span class="music-card-title">Vectorized</span>
-              <span class="music-card-status">RELEASED</span>
-            </span>
-          </button>
-
-          <div class="gallery-ending">
-            <span class="section-label">THE COLLECTION</span>
-            <h2>More to come.</h2>
-            <p>The journey continues.</p>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="gallery-scroll-note">SCROLL TO EXPLORE</div>
-    </section>
-
-
-    <!-- CHAPTER 03: ABOUT -->
-    <section class="section about-section story-chapter" id="about" data-chapter="03">
-
-      <div class="about-scene">
-        <div class="chapter-indicator">
-          <span>03</span>
-          <span class="chapter-line"></span>
-          <span>BEHIND THE SOUND</span>
-        </div>
-
-        <div class="about-content story-reveal">
-          <span class="section-label">A LITTLE ABOUT THE STUDIO</span>
-          <h2>Beyond the music.</h2>
-
-          <div class="about-copy">
-            <p>I'm Milind Dixit, an independent artist and music producer. Milind Dixit Studio is the place where my music, releases and ongoing work come together.</p>
-
-            <p>Every release is a part of the journey — from the first idea to the finished piece. This space brings those works together and gives you a place to discover the music, follow new releases and stay connected.</p>
-
-            <p>Thank you for listening and being a part of what I'm building.</p>
-          </div>
-        </div>
       </div>
     </section>
 
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="section-heading">
+        <span class="section-label">A LITTLE ABOUT THE STUDIO</span>
+        <h2>About</h2>
+      </div>
 
-    <!-- CHAPTER 04: CONNECT -->
-    <section class="section connect-section story-chapter" id="connect" data-chapter="04">
+      <div class="about-content">
+        <p>I'm Milind Dixit, an independent artist and music producer. Milind Dixit Studio is the place where my music, releases and ongoing work come together.</p>
 
-      <div class="connect-scene">
-        <div class="chapter-indicator">
-          <span>04</span>
-          <span class="chapter-line"></span>
-          <span>FIND YOUR WAY HERE</span>
-        </div>
+        <p>Every release is a part of the journey — from the first idea to the finished piece. This space brings those works together and gives you a place to discover the music, follow new releases and stay connected.</p>
 
-        <div class="section-heading story-reveal">
-          <span class="section-label">FIND ME AROUND</span>
-          <h2>Stay connected.</h2>
-        </div>
-
-        <div class="social-links" aria-label="Social and music platforms">
-
-          <a href="https://www.youtube.com/@MilindDixitStudio" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="">
-            <span>YouTube</span>
-          </a>
-
-          <a href="https://music.youtube.com/channel/UCIaaLIW9MKjHjo6iWLQqrjQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube Music">
-            <img src="https://cdn.simpleicons.org/youtubemusic/FF0033" alt="">
-            <span>YouTube Music</span>
-          </a>
-
-          <a href="https://open.spotify.com/artist/2E8rJvn9xI8R22q71LYTa4" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
-            <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">
-            <span>Spotify</span>
-          </a>
-
-          <a href="https://music.amazon.in/artists/B0GPH5V9SY/milind-dixit" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music">
-            <svg class="amazon-music-mark" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M18.7 4.2v15.1a5.1 5.1 0 1 1-2.3-4.2V8.3l10.1-2.5v10.9a5.1 5.1 0 1 1-2.3-4.2V3.1L18.7 4.2Z" fill="currentColor"/>
-              <path d="M4.2 23.2c6.4 4.4 15.9 5 23.2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="m24.9 21.1 3.1 2.2-3.8 1.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Amazon Music</span>
-          </a>
-
-          <a href="https://www.instagram.com/milinddixitstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">
-            <span>Instagram</span>
-          </a>
-
-          <a href="https://x.com/MilindDStudio" target="_blank" rel="noopener noreferrer" aria-label="X">
-            <img src="https://cdn.simpleicons.org/x/F2EEE6" alt="">
-            <span>X</span>
-          </a>
-
-          <a href="https://discord.com/invite/zsJuGUmskE" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-            <img src="https://cdn.simpleicons.org/discord/5865F2" alt="">
-            <span>Discord</span>
-          </a>
-
-        </div>
+        <p>Thank you for listening and being a part of what I'm building.</p>
       </div>
     </section>
 
-
-    <!-- CHAPTER 05: CONTACT -->
-    <section class="section contact-section story-chapter" id="contact" data-chapter="05">
-
-      <div class="contact-scene">
-        <div class="chapter-indicator">
-          <span>05</span>
-          <span class="chapter-line"></span>
-          <span>THE NEXT CHAPTER</span>
-        </div>
-
-        <div class="section-heading story-reveal">
-          <span class="section-label">GET IN TOUCH</span>
-          <h2>Let's connect.</h2>
-        </div>
-
-        <form class="contact-form" id="contact-form">
-
-          <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
-
-          <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
-
-          <textarea name="message" placeholder="Write your message" required></textarea>
-
-          <button type="submit" id="send-button">SEND MESSAGE</button>
-
-          <p class="form-status" id="form-status" aria-live="polite"></p>
-
-        </form>
+    <!-- CONNECT -->
+    <section class="section connect-section" id="connect">
+      <div class="section-heading">
+        <span class="section-label">FIND ME AROUND</span>
+        <h2>Connect</h2>
       </div>
+
+      <div class="social-links" aria-label="Social and music platforms">
+
+        <a href="https://www.youtube.com/@MilindDixitStudio" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="">
+          <span>YouTube</span>
+        </a>
+
+        <a href="https://music.youtube.com/channel/UCIaaLIW9MKjHjo6iWLQqrjQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube Music" title="YouTube Music">
+          <img src="https://cdn.simpleicons.org/youtubemusic/FF0033" alt="">
+          <span>YouTube Music</span>
+        </a>
+
+        <a href="https://open.spotify.com/artist/2E8rJvn9xI8R22q71LYTa4" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+          <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">
+          <span>Spotify</span>
+        </a>
+
+        <!-- AMAZON MUSIC: INLINE SVG LOGO -->
+        <a href="https://music.amazon.in/artists/B0GPH5V9SY/milind-dixit" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music" title="Amazon Music">
+
+          <svg class="amazon-music-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M18.7 4.2v15.1a5.1 5.1 0 1 1-2.3-4.2V8.3l10.1-2.5v10.9a5.1 5.1 0 1 1-2.3-4.2V3.1L18.7 4.2Z" fill="currentColor"/>
+            <path d="M4.2 23.2c6.4 4.4 15.9 5 23.2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="m24.9 21.1 3.1 2.2-3.8 1.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <span>Amazon Music</span>
+        </a>
+
+        <a href="https://www.instagram.com/milinddixitstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">
+          <span>Instagram</span>
+        </a>
+
+        <a href="https://x.com/MilindDStudio" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+          <img src="https://cdn.simpleicons.org/x/F2EEE6" alt="">
+          <span>X</span>
+        </a>
+
+        <a href="https://discord.com/invite/zsJuGUmskE" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+          <img src="https://cdn.simpleicons.org/discord/5865F2" alt="">
+          <span>Discord</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+
+      <div class="section-heading">
+        <span class="section-label">GET IN TOUCH</span>
+        <h2>Contact</h2>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Your name"
+          autocomplete="name"
+          required
+        >
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Your email"
+          autocomplete="email"
+          required
+        >
+
+        <textarea
+          name="message"
+          placeholder="Write your message"
+          required
+        ></textarea>
+
+        <button type="submit" id="send-button">
+          SEND MESSAGE
+        </button>
+
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+
+      </form>
     </section>
 
   </main>
-
 
   <!-- LISTENING MODAL -->
   <div class="listening-overlay" id="listening-modal" aria-hidden="true">
@@ -307,7 +265,9 @@
       </div>
 
       <div class="listening-details">
+
         <span class="listening-eyebrow">LISTEN TO THE RELEASE</span>
+
         <h2 id="listening-title">Track title</h2>
 
         <div class="listening-platforms">
@@ -319,7 +279,7 @@
           </a>
 
           <a data-platform="amazon" target="_blank" rel="noopener noreferrer">
-            <svg class="amazon-music-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <svg class="amazon-music-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <path d="M18.7 4.2v15.1a5.1 5.1 0 1 1-2.3-4.2V8.3l10.1-2.5v10.9a5.1 5.1 0 1 1-2.3-4.2V3.1L18.7 4.2Z" fill="currentColor"/>
               <path d="M4.2 23.2c6.4 4.4 15.9 5 23.2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               <path d="m24.9 21.1 3.1 2.2-3.8 1.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -345,7 +305,7 @@
     </section>
   </div>
 
-
+  <!-- FOOTER -->
   <footer class="site-footer">
     <p>© 2026 Milind Dixit Studio</p>
     <p>Independent Artist · Music Producer</p>
