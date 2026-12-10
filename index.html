@@ -30,8 +30,9 @@
   </script>
 
   <script src="script.js" defer></script>
+
   <link rel="icon" type="image/png" href="./studio-icon.png">
-<link rel="apple-touch-icon" href="./studio-icon.png">
+  <link rel="apple-touch-icon" href="./studio-icon.png">
 </head>
 
 <body>
@@ -96,69 +97,70 @@
 
       <div class="music-grid">
 
-        <article class="music-card">
-          <div class="music-artwork">
-            <img
-              src="assets/music/track1.jpg"
-              alt="Lost Within artwork"
-              loading="lazy"
-            >
-          </div>
-          <h3>Lost Within</h3>
-          <p>RELEASED</p>
-        </article>
+        <button class="music-card" type="button"
+          data-track="lost-within"
+          aria-label="Open listening options for Lost Within">
+          <span class="music-artwork">
+            <img src="assets/music/track1.jpg"
+              alt="Lost Within artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Lost Within</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
+        <button class="music-card" type="button"
+          data-track="frosted-silence"
+          aria-label="Open listening options for Frosted Silence">
+          <span class="music-artwork">
+            <img src="assets/music/track2.jpg"
+              alt="Frosted Silence artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Frosted Silence</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-        <article class="music-card">
-          <div class="music-artwork">
-            <img
-              src="assets/music/track2.jpg"
-              alt="Frosted Silence artwork"
-              loading="lazy"
-            >
-          </div>
-          <h3>Frosted Silence</h3>
-          <p>RELEASED</p>
-        </article>
+        <button class="music-card" type="button"
+          data-track="spread-out"
+          aria-label="Open listening options for Spread Out">
+          <span class="music-artwork">
+            <img src="assets/music/track3.jpg"
+              alt="Spread Out artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Spread Out</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
+        <button class="music-card" type="button"
+          data-track="soft-void"
+          aria-label="Open listening options for Soft Void">
+          <span class="music-artwork">
+            <img src="assets/music/track5.jpg"
+              alt="Soft Void artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Soft Void</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
-        <article class="music-card">
-          <div class="music-artwork">
-            <img
-              src="assets/music/track3.jpg"
-              alt="Spread Out artwork"
-              loading="lazy"
-            >
-          </div>
-          <h3>Spread Out</h3>
-          <p>RELEASED</p>
-        </article>
-
-
-        <article class="music-card">
-          <div class="music-artwork">
-            <img
-              src="assets/music/track5.jpg"
-              alt="Soft Void artwork"
-              loading="lazy"
-            >
-          </div>
-          <h3>Soft Void</h3>
-          <p>RELEASED</p>
-        </article>
-
-
-        <article class="music-card">
-          <div class="music-artwork">
-            <img
-              src="assets/music/track6.jpeg"
-              alt="Vectorized artwork"
-              loading="lazy"
-            >
-          </div>
-          <h3>Vectorized</h3>
-          <p>RELEASED</p>
-        </article>
+        <button class="music-card" type="button"
+          data-track="vectorized"
+          aria-label="Open listening options for Vectorized">
+          <span class="music-artwork">
+            <img src="assets/music/track6.jpg"
+              alt="Vectorized artwork" loading="lazy">
+          </span>
+          <span class="music-card-copy">
+            <span class="music-card-title">Vectorized</span>
+            <span class="music-card-status">RELEASED</span>
+          </span>
+        </button>
 
       </div>
     </section>
@@ -173,17 +175,29 @@
       </div>
 
       <div class="about-content">
+
         <p>
           I'm Milind Dixit, an independent artist and music producer.
-          This is where you can explore my music, creative work and
-          the places where I'm active.
+          Milind Dixit Studio is the place where my music, releases
+          and ongoing work come together.
         </p>
-      </div>
 
+        <p>
+          Every release is a part of the journey — from the first
+          idea to the finished piece. This space brings those works
+          together and gives you a place to discover the music,
+          follow new releases and stay connected.
+        </p>
+
+        <p>
+          Thank you for listening and being a part of what I'm building.
+        </p>
+
+      </div>
     </section>
 
 
-    <!-- CONNECT / SOCIAL PLATFORMS -->
+    <!-- CONNECT -->
     <section class="section connect-section" id="connect">
 
       <div class="section-heading">
@@ -191,62 +205,55 @@
         <h2>Connect</h2>
       </div>
 
-      <div class="social-links">
+      <div class="social-links" aria-label="Social and music platforms">
 
-        <a
-          href="https://www.youtube.com/@MilindDixitStudio"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          YouTube
+        <a href="https://www.youtube.com/@MilindDixitStudio"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="YouTube" title="YouTube">
+          <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="">
+          <span>YouTube</span>
         </a>
 
-        <a
-          href="https://music.youtube.com/channel/UCIaaLIW9MKjHjo6iWLQqrjQ"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          YouTube Music
+        <a href="https://music.youtube.com/channel/UCIaaLIW9MKjHjo6iWLQqrjQ"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="YouTube Music" title="YouTube Music">
+          <img src="https://cdn.simpleicons.org/youtubemusic/FF0033" alt="">
+          <span>YouTube Music</span>
         </a>
 
-        <a
-          href="https://open.spotify.com/artist/2E8rJvn9xI8R22q71LYTa4"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Spotify
+        <a href="https://open.spotify.com/artist/2E8rJvn9xI8R22q71LYTa4"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Spotify" title="Spotify">
+          <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">
+          <span>Spotify</span>
         </a>
 
-        <a
-          href="https://music.amazon.in/artists/B0GPH5V9SY/milind-dixit"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Amazon Music
+        <a href="https://music.amazon.in/artists/B0GPH5V9SY/milind-dixit"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Amazon Music" title="Amazon Music">
+          <img src="https://cdn.simpleicons.org/amazonmusic/25D1DA" alt="">
+          <span>Amazon Music</span>
         </a>
 
-        <a
-          href="https://www.instagram.com/milinddixitstudio/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Instagram
+        <a href="https://www.instagram.com/milinddixitstudio/"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Instagram" title="Instagram">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">
+          <span>Instagram</span>
         </a>
 
-        <a
-          href="https://x.com/MilindDStudio"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          X
+        <a href="https://x.com/MilindDStudio"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="X" title="X">
+          <img src="https://cdn.simpleicons.org/x/F2EEE6" alt="">
+          <span>X</span>
         </a>
 
-        <a
-          href="https://discord.com/invite/zsJuGUmskE"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Discord
+        <a href="https://discord.com/invite/zsJuGUmskE"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Discord" title="Discord">
+          <img src="https://cdn.simpleicons.org/discord/5865F2" alt="">
+          <span>Discord</span>
         </a>
 
       </div>
@@ -300,6 +307,66 @@
     </section>
 
   </main>
+
+
+  <!-- LISTENING MODAL -->
+  <div class="listening-overlay" id="listening-modal" aria-hidden="true">
+
+    <section class="listening-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="listening-title">
+
+      <button class="listening-close"
+        type="button"
+        aria-label="Close listening options">×</button>
+
+      <div class="listening-artwork">
+        <img id="listening-image" src="" alt="">
+      </div>
+
+      <div class="listening-details">
+
+        <span class="listening-eyebrow">
+          LISTEN TO THE RELEASE
+        </span>
+
+        <h2 id="listening-title">Track title</h2>
+
+        <div class="listening-platforms">
+
+          <a data-platform="spotify"
+            target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">
+            <span>Spotify</span>
+            <span class="platform-arrow">↗</span>
+          </a>
+
+          <a data-platform="amazon"
+            target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn.simpleicons.org/amazonmusic/25D1DA" alt="">
+            <span>Amazon Music</span>
+            <span class="platform-arrow">↗</span>
+          </a>
+
+          <a data-platform="youtubeMusic"
+            target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn.simpleicons.org/youtubemusic/FF0033" alt="">
+            <span>YouTube Music</span>
+            <span class="platform-arrow">↗</span>
+          </a>
+
+          <a data-platform="youtube"
+            target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="">
+            <span>YouTube</span>
+            <span class="platform-arrow">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </div>
 
 
   <!-- FOOTER -->
