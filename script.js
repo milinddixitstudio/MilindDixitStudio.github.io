@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     "vectorized": {
       title: "Vectorized",
-      artwork: "assets/music/track6.jpg",
+      artwork: "assets/music/track6.jpeg",
       links: {
         spotify: "",
         amazon: "",
