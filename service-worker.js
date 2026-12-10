@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "milind-studio-v1";
+const CACHE_NAME = "milind-studio-v2";
 
 const CORE_FILES = [
   "./",
