@@ -7,6 +7,7 @@ const CORE_FILES = [
   "./style.css",
   "./script.js",
   "./manifest.json"
+  "./studio-icon.png"
 ];
 
 // Install and cache the website's core files
